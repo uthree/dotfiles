@@ -81,9 +81,10 @@ the generated one-liners are rewritten only when their content changes.
 Directories are still linked, as a symlink or a junction. Both follow the
 repository, and nothing that happens to the files inside it can break them.
 
-Anything replaced on the way is renamed to `<name>.bak-<timestamp>` first. A
-leftover link from an earlier run is removed instead, since it holds no content
-of its own.
+Nothing is renamed aside as a backup. A leftover link from an earlier run and a
+pointer this script wrote are replaced in place, since neither holds content of
+its own. A destination holding a file of your own is left where it is and listed
+at the end of the run; `-Force` replaces it.
 
 ## Notes
 

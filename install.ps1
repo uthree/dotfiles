@@ -27,6 +27,9 @@ param(
     [switch]$DryRun,
     # also set up .zshrc / .zprofile / .zshrc.d (useful with MSYS2 zsh)
     [switch]$IncludeZsh,
+    # replace a destination that holds a file of your own. Without this, such a
+    # destination is left alone and listed at the end of the run.
+    [switch]$Force,
     # location of this repository
     [string]$DotPath
 )
@@ -51,18 +54,36 @@ function Get-PointerPath {
     return ($Path -replace '\\', '/')
 }
 
-function Backup-Existing {
+# A destination holding a file of your own is never overwritten and never
+# renamed aside: it is left where it is and reported, unless -Force says
+# otherwise. A link, or a pointer this script wrote, is replaced in place.
+# $true means the destination is free to write to.
+function Clear-Destination {
     param([string]$Path)
-    if (-not (Test-Path -LiteralPath $Path)) { return }
-    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-    $backup = "$Path.bak-$stamp"
-    Write-Step "    backing up existing -> $backup" 'Yellow'
-    if (-not $DryRun) { Move-Item -LiteralPath $Path -Destination $backup -Force }
+
+    if (-not (Test-Path -LiteralPath $Path)) { return $true }
+    if (Remove-StaleLink $Path) { return $true }
+
+    $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+    if (-not $item.PSIsContainer) {
+        $text = Get-Content -LiteralPath $Path -Raw -ErrorAction SilentlyContinue
+        if ($text -and ($text -match 'uthree/dotfiles')) { return $true }
+    }
+
+    if (-not $Force) {
+        Write-Step '    left alone: this is a file of your own (-Force replaces it)' 'Yellow'
+        $script:Notes += "$Path was left as it is"
+        return $false
+    }
+
+    Write-Step '    replacing it (-Force)' 'Yellow'
+    if (-not $DryRun) { Remove-Item -LiteralPath $Path -Force -Recurse }
+    return $true
 }
 
 # A destination left over from when this script linked files holds no content of
-# its own, so it is replaced without leaving a .bak behind. Removing one name of
-# a hard link does not touch the file in the repository.
+# its own, so it is replaced without a word. Removing one name of a hard link
+# does not touch the file in the repository.
 function Remove-StaleLink {
     param([string]$Path)
     $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
@@ -111,7 +132,7 @@ function New-DotDirLink {
         if (-not $DryRun) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
     }
 
-    if (Test-Path -LiteralPath $Destination) { Backup-Existing $Destination }
+    if (-not (Clear-Destination $Destination)) { return }
     if ($DryRun) { Write-Step '    would link' 'DarkGray'; return }
 
     # a symbolic link needs Developer Mode or elevation; a junction does not,
@@ -153,18 +174,12 @@ function Write-Pointer {
         }
     }
 
+    if (-not (Clear-Destination $Destination)) { return }
     if ($DryRun) { Write-Step '    would write' 'DarkGray'; return }
 
     $parent = Split-Path -Parent $Destination
     if ($parent -and -not (Test-Path -LiteralPath $parent)) {
         New-Item -ItemType Directory -Path $parent -Force | Out-Null
-    }
-
-    if (Test-Path -LiteralPath $Destination) {
-        if (-not (Remove-StaleLink $Destination)) {
-            # a file of your own, rather than a pointer of ours
-            if ($existing -and ($existing -notmatch 'uthree/dotfiles')) { Backup-Existing $Destination }
-        }
     }
 
     if ($Bom) {
@@ -322,6 +337,7 @@ if ($script:Failed.Count -gt 0) {
 if ($script:Notes.Count -gt 0) {
     Write-Step 'worth a look:' 'Yellow'
     $script:Notes | ForEach-Object { Write-Step "  $_" 'Yellow' }
+    Write-Step 'nothing was renamed aside: -Force replaces these in place.' 'Yellow'
 }
 
 Write-Step 'install complete!' 'Magenta'
