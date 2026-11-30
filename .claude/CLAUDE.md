@@ -24,31 +24,73 @@
   experiments. Decide for yourself when a record is worth writing, and write it
   without waiting for the user's approval. If the miloa MCP server is not
   connected in the current environment, skip this and carry on.
-- Before starting a non-trivial investigation, search miloa for earlier records
-  on the topic so the same ground is not covered twice. Search miloa as well
-  whenever you search the web for existing literature or prior art: an earlier
-  record names the sources already read and what they turned out to be worth.
-- Write entries in Japanese, one entry per topic (one question, or one change),
-  never one per session.
-- Write the Japanese in an entry through the `yomiyasu` skill where it is
-  available: draft the text, then let the skill refine it, so a record reads
-  naturally instead of reading like machine output. Treat this as the skill
+- Three tags hold the knowledge: `作業記録` (one piece of work, kept as evidence),
+  `まとめ` (a living survey of one purpose, built on records and sources) and
+  `文献` (one external source). The descriptions that `list_tags` prints for a tag
+  and its fields say how to fill them in; follow them.
+- Before starting a non-trivial investigation, search miloa so the same ground is
+  not covered twice: `まとめ` first, then `作業記録` and `文献`, then the web. Do this
+  as well whenever you search the web for existing literature or prior art.
+- Entry bodies cannot be searched through MCP, and search results cut them short;
+  only titles, tags, and fields can be searched. Put what a reader should see
+  first into `結論` (`現在の結論` in a `まとめ`), and the words worth searching for
+  into `キーワード`.
+- Write entries in Japanese, and write the Japanese through the `yomiyasu` skill
+  where it is available: draft the text, then let the skill refine it, so a record
+  reads naturally instead of reading like machine output. Treat this as the skill
   being asked for by name.
 - Record what failed as well as what worked. Approaches that did not work, and
   why, are the most valuable part of a record: they are left in neither the code
   nor the git history.
-- Tag entries `作業記録`. Required fields are `見出し` (what the entry is about),
-  `日付`, `リポジトリ` (the matching `リポジトリ` entry, created when it does not
-  exist yet), `種別` (調査 / 実験 / 変更 / 環境構築, each carrying its own
-  fields) and `記録者` (which agent wrote the entry, with the model name and
-  version, for example `Claude Code` + `Opus 5`). Set `状態` to 完了 / 未解決 /
-  保留.
-- Do not write a title for a `作業記録` entry: the tag derives it from `見出し`
-  alone. Put 何をしたか in `見出し`, and leave the repository name out of it:
-  `リポジトリ` already says which repository the work was in.
-- Entry bodies cannot be searched through MCP; only titles, tags, and fields can.
-  Word `見出し` so that the entry can be found later, and put the words worth
-  searching for into `キーワード`.
+- Do not record what the code or `git log` already says, or work that a single
+  command settled.
+
+### 作業記録
+
+- Write one entry per topic (one question, or one change), never one per session.
+  Append to the existing record when the work continues the same question; start
+  a new one when the question or the hypothesis changes.
+- Create the `リポジトリ` entry when it does not exist yet, and put the agent with
+  its model name and version into `記録者` (for example `Claude Code` + `Opus 5`).
+- The title is derived from `見出し`, so do not write one. Put 何をしたか there in
+  about 40 characters, without the repository name, and leave the results to
+  `結論`.
+- Structure the body as 背景 / 分かったこと / 試して駄目だったこと / 次にやるなら.
+- When the work settles what an earlier record left open, set that record's `状態`
+  to 別記録で決着 and point it at the new one.
+- Set `まとめ` when a matching one exists. Leave `反映済み` unset until the `まとめ`
+  takes the record in, and set it back to false when the record grows afterwards.
+
+### まとめ and 文献
+
+- Write a `まとめ` when a purpose reaches its third record, or after a survey of
+  literature. Keep one per purpose and update it; never write one per session.
+- Read the whole body of every record and source you draw on (`get_entry`), not
+  the excerpt in the search results. Point the records at the `まとめ` and link
+  them from its body.
+- Structure the body as 現在の理解 / 効いたこと / 効かなかったこと / 食い違いと未解決 /
+  次に調べるなら / 根拠にした記録と文献, and name the record or source behind each
+  finding. Say where the sources disagree, and what nobody has verified.
+- Before the session ends, bring the records you wrote into their `まとめ`, then set
+  `反映済み` and `更新日`.
+- Make a `文献` entry for each external source a `まとめ` cites. Say in it what the
+  source is and is not good for, and how much of it was read.
+
+### Attachments
+
+- Attach media where it makes an entry easier to read. Upload it with
+  `create_upload_link` and place the directive it returns in the body.
+- Attach a chart when three or more values are compared or followed over time, and
+  say in one sentence what it shows.
+- When an ear decided something, attach the sounds that were compared (MP3), and
+  state the conditions each was made under. For a blind test, record which label
+  was which once it is over.
+- Attach before the files are lost: renders and figures usually sit in build
+  output that gets cleaned up. Do not attach secrets, or material whose license
+  does not allow it.
+
+### Designing tags
+
 - Reach for a title derive in any tag you design yourself, the way `作業記録`
   does, so that titles are not typed by hand. Keep what a field or a tag already
   shows out of the derive, though: a prefix such as `[auris-studio]` takes up
@@ -58,9 +100,6 @@
   title completely, so the hand-written part needs a field of its own; and an
   empty reference still leaves the text around it behind (`[] …`), so make the
   fields a derive reads required.
-- Structure the body as 背景 / 分かったこと / 試して駄目だったこと / 次にやるなら.
-- Do not record what the code or `git log` already says, or work that a single
-  command settled.
 
 ## Python
 
