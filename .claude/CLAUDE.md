@@ -85,6 +85,9 @@
 - When an ear decided something, attach the sounds that were compared (MP3), and
   state the conditions each was made under. For a blind test, record which label
   was which once it is over.
+- miloa shows an image inline but offers audio only as a download (checked
+  2026-11-30). Put a chart or spectrogram of the sounds beside the files, so the
+  entry can be read without listening.
 - Attach before the files are lost: renders and figures usually sit in build
   output that gets cleaned up. Do not attach secrets, or material whose license
   does not allow it.
