@@ -24,3 +24,8 @@ for f in $entries; do
 	fi
 	ln -snfv "$DOTPATH/$f" "$HOME/$f"
 done
+
+# codex reads its global instructions from ~/.codex
+echo "	.codex/AGENTS.md"
+mkdir -p "$HOME/.codex"
+ln -snfv "$DOTPATH/AGENTS.md" "$HOME/.codex/AGENTS.md"

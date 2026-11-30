@@ -29,9 +29,13 @@ the configured sandbox default.
 The repository keeps identical coding instructions in both
 `.claude/CLAUDE.md` and the root `AGENTS.md`. On Windows, `install.ps1` writes
 a `~/.claude/CLAUDE.md` that imports the former with `@path`, so Claude Code
-reads it in every project; `install.sh` symlinks it. Agents that support
-the `AGENTS.md` convention, including Codex, read the repository-root file
-after cloning this dotfiles repository.
+reads it in every project; `install.sh` symlinks it.
+
+Codex reads `~/.codex/AGENTS.md` in every project. `install.sh` symlinks it to
+the root `AGENTS.md`. Codex cannot import another file from it, so on Windows
+`install.ps1` writes a copy instead: run `auto_install.ps1` after a change to
+bring it up to date. An `AGENTS.md` of your own there is left alone unless
+`-Force` is given.
 
 zsh reads `.zshrc` only for interactive shells, but PowerShell runs `$PROFILE`
 for `-Command` / `-File` runs as well — which is exactly how coding agents,

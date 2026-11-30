@@ -51,13 +51,14 @@ instead of linking them:
 | `.config/starship.toml` | `STARSHIP_CONFIG`, set by `60-starship.ps1` from `DOTFILES_ROOT` |
 | `.config/git/ignore` | `git config --global core.excludesFile` |
 | `.claude/CLAUDE.md` | an `@path` import in `~/.claude/CLAUDE.md` |
+| `AGENTS.md` | a generated copy at `~/.codex/AGENTS.md`, rewritten by every run (Codex has no import) |
 | `.vimrc` | a `source` line in `~/.vimrc` and `~/_vimrc` |
 | `.zshrc`, `.zprofile` | a `source` line, written only when zsh exists (MSYS2) or with `-IncludeZsh` |
 | `.zshrc.d` | junction, under the same condition |
 
 `zellij` has no Windows build, so its config is not linked.
 
-`.config/zed/*.json` and the Codex configuration are not linked by either
+`.config/zed/*.json` and `~/.codex/config.toml` are not linked by either
 installer. Zed and the Codex app rewrite their own configuration files as they
 run, so a link to this repository is either broken by them or overwrites what
 they wrote. The Zed files kept here are a starting point to copy by hand on a
