@@ -73,6 +73,23 @@
   finding. Say where the sources disagree, and what nobody has verified.
 - Before the session ends, bring the records you wrote into their `まとめ`, then set
   `反映済み` and `更新日`.
+- A `まとめ` is rewritten, not appended to. Work a new record into the section it
+  belongs to, and change what it overturns: a change that was adopted moves to
+  効いたこと, an open point it settles leaves 食い違いと未解決, a step that was carried
+  out leaves 次に調べるなら. Do not add a dated section or put the newest result on
+  top: the order of events is what the records are for.
+- `現在の結論` answers `問い` as it stands today, in one to three sentences. Do not
+  replace it with the latest change. 現在の理解 opens with the same answer, then
+  says what is in use now (the adopted design and defaults, and whether the code
+  is on main or only on a branch) and how results are judged.
+- Keep 次に調べるなら one numbered list in order of priority.
+- Leave the detail in the records: a `まとめ` carries the finding, the number that
+  decides it, and the pointer. When the body before the list of sources passes
+  about 6,000 characters, or about ten records have gone in since it was last
+  read as a whole, reread it and rewrite it; split it when it has come to answer
+  two questions.
+- A sentence saying what was checked against the code carries the date of the
+  check. Check again or delete it when you update the `まとめ`.
 - Make a `文献` entry for each external source a `まとめ` cites. Say in it what the
   source is and is not good for, and how much of it was read.
 
@@ -85,9 +102,9 @@
 - When an ear decided something, attach the sounds that were compared (MP3), and
   state the conditions each was made under. For a blind test, record which label
   was which once it is over.
-- miloa shows an image inline but offers audio only as a download (checked
-  2026-11-30). Put a chart or spectrogram of the sounds beside the files, so the
-  entry can be read without listening.
+- Use the directive `create_upload_link` returns for the file (`::image`,
+  `::audio`, `::video`, `::pdf`, `::file`). Put a chart or spectrogram beside
+  attached sounds, so the entry can be read without listening.
 - Attach before the files are lost: renders and figures usually sit in build
   output that gets cleaned up. Do not attach secrets, or material whose license
   does not allow it.
