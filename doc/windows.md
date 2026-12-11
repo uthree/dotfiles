@@ -51,7 +51,7 @@ instead of linking them:
 | `.config/starship.toml` | `STARSHIP_CONFIG`, set by `60-starship.ps1` from `DOTFILES_ROOT` |
 | `.config/git/ignore` | `git config --global core.excludesFile` |
 | `.claude/CLAUDE.md` | an `@path` import in `~/.claude/CLAUDE.md` |
-| `AGENTS.md` | a generated copy at `~/.codex/AGENTS.md`, rewritten by every run (Codex has no import) |
+| `AGENTS.md` | generated copies at `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md`, rewritten by every run |
 | `.vimrc` | a `source` line in `~/.vimrc` and `~/_vimrc` |
 | `.zshrc`, `.zprofile` | a `source` line, written only when zsh exists (MSYS2) or with `-IncludeZsh` |
 | `.zshrc.d` | junction, under the same condition |

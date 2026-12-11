@@ -20,7 +20,7 @@ configuration files and install script
 
 - Trash: `rm` goes to the recycle bin on Windows, and to `~/.Trash/` under zsh
 - command aliases
-- instructions for [Claude Code](https://claude.com/claude-code) and agents that support `AGENTS.md`
+- instructions for [Claude Code](https://claude.com/claude-code), Codex, Gemini, and other agents that support `AGENTS.md`
 
 ## Requirements
 - zsh (Linux / macOS)

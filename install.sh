@@ -29,3 +29,8 @@ done
 echo "	.codex/AGENTS.md"
 mkdir -p "$HOME/.codex"
 ln -snfv "$DOTPATH/AGENTS.md" "$HOME/.codex/AGENTS.md"
+
+# gemini cli and antigravity read their global instructions from ~/.gemini
+echo "	.gemini/GEMINI.md"
+mkdir -p "$HOME/.gemini"
+ln -snfv "$DOTPATH/AGENTS.md" "$HOME/.gemini/GEMINI.md"

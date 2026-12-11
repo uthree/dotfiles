@@ -37,6 +37,13 @@ the root `AGENTS.md`. Codex cannot import another file from it, so on Windows
 bring it up to date. An `AGENTS.md` of your own there is left alone unless
 `-Force` is given.
 
+Gemini CLI and Antigravity both read `~/.gemini/GEMINI.md` in every project.
+`install.sh` symlinks it to the root `AGENTS.md`. Because Gemini CLI (`@path`)
+and Antigravity (`@[label](path)`) use different include syntaxes, `install.ps1`
+writes a generated copy on Windows instead, updated in the same way as
+`~/.codex/AGENTS.md`. A `GEMINI.md` of your own there is left alone unless
+`-Force` is given.
+
 zsh reads `.zshrc` only for interactive shells, but PowerShell runs `$PROFILE`
 for `-Command` / `-File` runs as well — which is exactly how coding agents,
 scripts and CI invoke it.
