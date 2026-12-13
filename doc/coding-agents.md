@@ -26,10 +26,11 @@ the configured sandbox default.
 
 ## Shared instructions
 
-The repository keeps identical coding instructions in both
-`.claude/CLAUDE.md` and the root `AGENTS.md`. On Windows, `install.ps1` writes
-a `~/.claude/CLAUDE.md` that imports the former with `@path`, so Claude Code
-reads it in every project; `install.sh` symlinks it.
+The repository keeps the shared coding instructions in the root `AGENTS.md`.
+
+Claude Code reads `~/.claude/CLAUDE.md` in every project. `install.sh` symlinks
+it to the root `AGENTS.md`, and on Windows `install.ps1` writes a
+`~/.claude/CLAUDE.md` that imports `AGENTS.md` with `@path`.
 
 Codex reads `~/.codex/AGENTS.md` in every project. `install.sh` symlinks it to
 the root `AGENTS.md`. Codex cannot import another file from it, so on Windows

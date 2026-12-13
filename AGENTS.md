@@ -136,7 +136,7 @@
 ## Python
 
 - As a rule, use a `uv` virtual environment when working with Python.
-- Write tests using `pytest` and check code quality using `ruff` before commiting.
+- Write tests using `pytest` and check code quality using `ruff` before committing.
 
 ## Rust
 
@@ -154,11 +154,10 @@
   installed, suggest that the user install the missing tool. Continue with the
   available build tools in the meantime.
 - Verify the code quality using `cargo test` and `cargo clippy` before committing.
-- When compiling Rust from Codex, run outside the sandbox and set
-  `CARGO_INCREMENTAL=0` in the command environment.
+- When compiling Rust from Codex, run outside the sandbox.
 - Before running Cargo, when `sccache` is available, set
-  `RUSTC_WRAPPER=sccache` and `SCCACHE_CACHE_SIZE=30G` in the command environment
-  if they are unset. Do not rely on an interactive shell profile to set them.
-  On Windows, use sccache 0.20.0 or newer: with Cargo 1.100 and later, older
-  releases make rustc's command line exceed the Windows length limit (os error
-  206).
+  `RUSTC_WRAPPER=sccache`, `SCCACHE_CACHE_SIZE=30G`, and `CARGO_INCREMENTAL=0`
+  in the command environment if they are unset. Do not rely on an interactive
+  shell profile to set them. On Windows, use sccache 0.20.0 or newer: with
+  Cargo 1.100 and later, older releases make rustc's command line exceed the
+  Windows length limit (os error 206).

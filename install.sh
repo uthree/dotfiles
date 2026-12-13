@@ -10,7 +10,6 @@ entries="\
 	.config/starship.toml \
 	.config/zellij \
 	.config/git/ignore \
-	.claude/CLAUDE.md \
 	.vimrc \
 "
 
@@ -24,6 +23,11 @@ for f in $entries; do
 	fi
 	ln -snfv "$DOTPATH/$f" "$HOME/$f"
 done
+
+# claude code reads its global instructions from ~/.claude
+echo "	.claude/CLAUDE.md"
+mkdir -p "$HOME/.claude"
+ln -snfv "$DOTPATH/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 
 # codex reads its global instructions from ~/.codex
 echo "	.codex/AGENTS.md"

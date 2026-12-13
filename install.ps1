@@ -265,7 +265,7 @@ $claudeStub = @"
 The instructions below are imported from the dotfiles repository. If none
 follow, the import did not resolve: run install.ps1 again.
 
-@$(Get-PointerPath (Join-Path $dotRoot '.claude/CLAUDE.md'))
+@$(Get-PointerPath (Join-Path $dotRoot 'AGENTS.md'))
 "@
 Write-Pointer -Destination (Join-Path $HOME '.claude\CLAUDE.md') -Content $claudeStub
 
