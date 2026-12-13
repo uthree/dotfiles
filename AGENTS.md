@@ -18,6 +18,18 @@
   runtimes, tools, and dependencies whose versions vary by project, such as
   Python interpreters, virtual environments, and packages.
 
+## Git
+
+- On feature branches and worktrees, commit work in logical units without
+  waiting to be asked once the relevant checks pass, so progress is not lost if
+  a session fails.
+- On the default branch (`main` / `master`), do not commit automatically; ask
+  the user first unless they explicitly asked to commit.
+- Stage only the files you intentionally changed; do not sweep unrelated dirty
+  or untracked files into a commit.
+- Create new commits rather than amending or rewriting history.
+- Do not run `git push` unless the user asks for it.
+
 ## Work records (miloa)
 
 - Keep a record in miloa (through its MCP tools) of investigations, changes, and
