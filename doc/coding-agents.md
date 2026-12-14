@@ -45,6 +45,10 @@ writes a generated copy on Windows instead, updated in the same way as
 `~/.codex/AGENTS.md`. A `GEMINI.md` of your own there is left alone unless
 `-Force` is given.
 
+Shared skills under `skills/` (such as `miloa-records`) are linked into
+`~/.agents/skills/` (Codex / Gemini CLI), `~/.claude/skills/` (Claude Code), and
+`~/.gemini/config/skills/` (Antigravity) by both installers.
+
 zsh reads `.zshrc` only for interactive shells, but PowerShell runs `$PROFILE`
 for `-Command` / `-File` runs as well — which is exactly how coding agents,
 scripts and CI invoke it.

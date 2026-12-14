@@ -207,6 +207,19 @@ $dirLinks = [ordered]@{
     '.config/alacritty'  = @((Join-Path $configDir 'alacritty'), (Join-Path $appData 'alacritty'))
 }
 
+# shared agent skills (Codex / Gemini CLI, Claude Code, Antigravity)
+$skillsRoot = Join-Path $dotRoot 'skills'
+if (Test-Path -LiteralPath $skillsRoot) {
+    foreach ($skillDir in @(Get-ChildItem -LiteralPath $skillsRoot -Directory | Sort-Object Name)) {
+        $name = $skillDir.Name
+        $dirLinks["skills/$name"] = @(
+            (Join-Path $HOME ".agents\skills\$name"),
+            (Join-Path $HOME ".claude\skills\$name"),
+            (Join-Path $HOME ".gemini\config\skills\$name")
+        )
+    }
+}
+
 $withZsh = [bool]($IncludeZsh -or (Get-Command zsh -ErrorAction SilentlyContinue))
 if ($withZsh) { $dirLinks['.zshrc.d'] = @((Join-Path $HOME '.zshrc.d')) }
 

@@ -38,3 +38,14 @@ ln -snfv "$DOTPATH/AGENTS.md" "$HOME/.codex/AGENTS.md"
 echo "	.gemini/GEMINI.md"
 mkdir -p "$HOME/.gemini"
 ln -snfv "$DOTPATH/AGENTS.md" "$HOME/.gemini/GEMINI.md"
+
+# shared agent skills (Codex / Gemini CLI, Claude Code, Antigravity)
+for skill_dir in "$DOTPATH"/skills/*; do
+	[ -d "$skill_dir" ] || continue
+	skill=$(basename "$skill_dir")
+	for target_root in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.gemini/config/skills"; do
+		echo "	${target_root#"$HOME/"}/$skill"
+		mkdir -p "$target_root"
+		ln -snfv "$skill_dir" "$target_root/$skill"
+	done
+done
