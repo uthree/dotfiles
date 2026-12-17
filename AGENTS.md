@@ -20,11 +20,6 @@
 
 ## Git
 
-- On feature branches and worktrees, commit work in logical units without
-  waiting to be asked once the relevant checks pass, so progress is not lost if
-  a session fails.
-- On the default branch (`main` / `master`), do not commit automatically; ask
-  the user first unless they explicitly asked to commit.
 - Stage only the files you intentionally changed; do not sweep unrelated dirty
   or untracked files into a commit.
 - Create new commits rather than amending or rewriting history.
