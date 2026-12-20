@@ -6,6 +6,7 @@
 if command -v sccache > /dev/null 2>&1; then
 	[[ -n "${RUSTC_WRAPPER:-}" ]] || export RUSTC_WRAPPER=sccache
 	[[ -n "${SCCACHE_CACHE_SIZE:-}" ]] || export SCCACHE_CACHE_SIZE=30G
+	[[ -n "${CARGO_INCREMENTAL+x}" ]] || export CARGO_INCREMENTAL=0
 fi
 
 if [[ -n "$CLAUDECODE" || -n "$AI_AGENT" || -n "$CI" ]]; then

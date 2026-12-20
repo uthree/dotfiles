@@ -49,29 +49,44 @@ To really delete something: `command rm` (zsh) or `Remove-Item` (PowerShell).
 
 - `DOTFILES_QUIET=1` silences the loading banner.
 
-## Rust compiler cache on Windows
+## Rust compiler cache
 
-When `sccache` is installed, the PowerShell profile defaults to
-`RUSTC_WRAPPER=sccache`, `SCCACHE_CACHE_SIZE=30G`, and `CARGO_INCREMENTAL=0`.
-Existing environment overrides are preserved. Incremental compilation must be
-disabled for sccache to cache Rust compilations.
+When `sccache` is installed, both installers configure `~/.cargo/config.toml`
+from `.config/cargo/config.toml` (linked by `install.sh` on Linux / macOS, and
+copied by `install.ps1` on Windows — re-run `install.ps1` after editing it).
+If `sccache` is not installed when an installer runs, it skips the file (and
+removes a previously managed one) so `rustc-wrapper = "sccache"` cannot break
+Cargo. An existing `~/.cargo/config.toml` of your own is left alone.
 
-These defaults require loading the profile. For shells started with `-NoProfile`,
-set the variables explicitly before running Cargo. In Codex, follow the Cargo
-execution instructions in `AGENTS.md`.
+`.config/cargo/config.toml` sets:
+
+- `build.rustc-wrapper = "sccache"` and `build.incremental = false` (incremental
+  compilation must be disabled for sccache to cache Rust compilations)
+- `[env] SCCACHE_CACHE_SIZE = "30G"` (without `force`, so an explicit
+  `SCCACHE_CACHE_SIZE` environment variable still wins)
+- `rustflags = ["-C", "link-arg=/Brepro"]` under
+  `cfg(all(target_os = "windows", target_env = "msvc"))`, which makes MSVC link
+  metadata deterministic so crates depending on procedural macro DLLs can reuse
+  cache entries across clean builds when the remaining inputs and paths are
+  unchanged
+
+Because these live in `~/.cargo/config.toml`, they apply even when Cargo runs
+from coding agents, `sh -c`, `cmd.exe`, or `powershell -NoProfile`. The zsh and
+PowerShell profiles also set `RUSTC_WRAPPER=sccache`, `SCCACHE_CACHE_SIZE=30G`,
+and `CARGO_INCREMENTAL=0` when `sccache` is on `PATH` and the variables are
+unset, covering shells before the installer is re-run.
+
+To bypass `sccache` for a single Cargo command, pass
+`--config "build.rustc-wrapper=''"` (on POSIX shells `RUSTC_WRAPPER=""` also
+works; in PowerShell assigning `""` deletes the environment variable instead of
+setting an empty value).
 
 Run `sccache --show-stats` in the same execution environment as the build to see
 cache hits. Cargo can reuse its own existing build outputs without calling
 sccache, so an unchanged build may leave the counters unchanged. Final binaries
 and procedural macro crates that invoke the linker are not cacheable.
 
-The Windows installer also copies `.config/cargo/config.windows.toml` to
-`~/.cargo/config.toml` (run it again after editing the file). It passes `/Brepro` to the linker for Windows MSVC
-targets, making link metadata deterministic. This lets crates that depend on
-procedural macro DLLs reuse their cache entries after clean builds when the
-remaining inputs and paths are unchanged.
-
-Explicit `RUSTFLAGS` or `CARGO_ENCODED_RUSTFLAGS` override these target flags.
-When using `--target` or `build.target`, Cargo does not pass target flags to host
-build scripts or procedural macros, so this setting does not make those host
-DLLs deterministic in that case.
+Explicit `RUSTFLAGS` or `CARGO_ENCODED_RUSTFLAGS` override the Windows MSVC
+target flags. When using `--target` or `build.target`, Cargo does not pass
+target flags to host build scripts or procedural macros, so `/Brepro` does not
+make those host DLLs deterministic in that case.

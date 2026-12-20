@@ -1,0 +1,13 @@
+# Use sccache for every Cargo invocation, including coding agents and
+# non-interactive shells that do not load a shell profile. Incremental
+# compilation must be disabled for sccache to cache Rust crates.
+[build]
+rustc-wrapper = "sccache"
+incremental = false
+
+[env]
+SCCACHE_CACHE_SIZE = "30G"
+
+# Keep MSVC proc-macro DLLs stable across clean builds so their users can hit sccache.
+[target.'cfg(all(target_os = "windows", target_env = "msvc"))']
+rustflags = ["-C", "link-arg=/Brepro"]

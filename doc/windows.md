@@ -50,6 +50,7 @@ instead of linking them:
 | `.config/alacritty` | junction at `~/.config/alacritty` + `%APPDATA%\alacritty` |
 | `.config/starship.toml` | `STARSHIP_CONFIG`, set by `60-starship.ps1` from `DOTFILES_ROOT` |
 | `.config/git/ignore` | `git config --global core.excludesFile` |
+| `.config/cargo/config.toml` | generated copy at `~/.cargo/config.toml` when `sccache` is installed |
 | `AGENTS.md` | an `@path` import in `~/.claude/CLAUDE.md`, and generated copies at `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md` rewritten by every run |
 | `skills/<name>` | junctions at `~/.agents/skills/<name>`, `~/.claude/skills/<name>`, and `~/.gemini/config/skills/<name>` |
 | `.vimrc` | a `source` line in `~/.vimrc` and `~/_vimrc` |
