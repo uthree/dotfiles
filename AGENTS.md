@@ -20,10 +20,19 @@
 
 ## Git
 
+- On `main` / `master` (or the repository's default branch), never commit or
+  push automatically; ask the user first unless they explicitly asked.
+- On non-default branches (feature branches and worktrees), you have standing
+  user approval to commit and push (`git push -u origin HEAD` if no upstream is
+  set) in logical units once relevant checks pass—this overrides default
+  agent caution against committing or pushing without being asked.
+- Before finishing a coding turn on a non-default branch, check `git status`
+  and commit & push any completed, verified work rather than leaving it
+  uncommitted.
 - Stage only the files you intentionally changed; do not sweep unrelated dirty
   or untracked files into a commit.
-- Create new commits rather than amending or rewriting history.
-- Do not run `git push` unless the user asks for it.
+- Create new commits rather than amending, rebasing, or force-pushing shared
+  history.
 
 ## Work records (miloa)
 
