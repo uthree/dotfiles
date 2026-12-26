@@ -37,14 +37,18 @@
 ## Work records (miloa)
 
 - Keep a record in miloa (through its MCP tools) of non-trivial investigations,
-  changes, and experiments without waiting for approval. Skip this if the miloa
-  MCP server is not connected.
+  changes, experiments, and unstarted ideas mentioned by the user during
+  conversation, without waiting for approval. Skip this if the miloa MCP server
+  is not connected.
+- Before finishing a turn that involved non-trivial investigation, design,
+  implementation, or a new idea from the user, explicitly check whether a miloa
+  entry (`作業記録`, `まとめ`, or `アイデア`) should be created or updated.
 - Before starting a non-trivial investigation or searching the web for prior
   art, search miloa first (`まとめ` -> `作業記録` / `文献` -> web) so the same
   ground is not covered twice.
 - Before creating, updating, or organizing miloa entries (`作業記録`, `まとめ`,
-  `文献`, attachments, or custom tags), load and follow the `miloa-records`
-  skill.
+  `文献`, `アイデア`, attachments, or custom tags), load and follow the
+  `miloa-records` skill.
 
 ## Python
 

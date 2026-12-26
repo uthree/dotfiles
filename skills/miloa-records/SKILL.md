@@ -2,9 +2,9 @@
 name: miloa-records
 description: >-
   Rules for writing, updating, and organizing work records (`作業記録`),
-  surveys (`まとめ`), external sources (`文献`), attachments, and custom tags
-  in miloa via MCP. Load this skill whenever creating, updating, or
-  structuring miloa entries, or designing a new miloa tag.
+  surveys (`まとめ`), external sources (`文献`), ideas (`アイデア`),
+  attachments, and composable tags in miloa via MCP. Load this skill whenever
+  creating, updating, or structuring miloa entries, or designing a new miloa tag.
 ---
 
 # miloa Work Records
@@ -13,22 +13,45 @@ Follow these rules whenever you search, write, update, or organize entries in
 miloa through its MCP tools. If the miloa MCP server is not connected in the
 current environment, skip miloa operations and carry on.
 
+## Tag architecture (composable small tags)
+
+miloa supports attaching multiple tags to a single entry. Prefer composing small,
+single-purpose tags over packing many fields into one tag:
+
+- **Core knowledge tags** (root):
+  - `作業記録` — one piece of completed or ongoing work, kept as evidence.
+  - `まとめ` — a living survey of one purpose, built on records and sources.
+  - `文献` — one external source.
+  - `アイデア` — an unstarted idea or concept mentioned in conversation.
+- **Activity tags** (`作業種別` folder, combinable): `調査`, `実験`, `変更`, `環境構築`.
+- **Source type tags** (`文献種別` folder, combinable): `論文`, `データセット`, `モデル`, `実装`, `記事`.
+- **State tags** (`状態` folder — attach **only** when non-default, remove once resolved):
+  - Default for `作業記録` is done; attach `未解決`, `保留`, or `別記録で決着` only when applicable.
+  - Attach `未反映` when a `作業記録` belongs to a `まとめ` but has not yet been folded into it; remove `未反映` once folded in (and re-add it if the record grows later).
+  - Default for `まとめ` is ongoing; attach `落着` when settled or `要見直し` when it needs a rewrite.
+  - For `アイデア`, attach `検討中` while exploring or `見送り` (with `理由`) when declined.
+- **Cross-cutting metadata tags** (`メタ` folder):
+  - `検索語` (`キーワード`) — shared searchable terms across all knowledge tags.
+  - `AI記録` (`エージェント` + `モデル`) — agent and model that wrote or last updated the entry (use canonical names: `Claude Code`, `Codex`, `Antigravity`, `その他`; e.g., `Opus 5.6`, `GPT-6.3 Astra`, `Gemini 4 Neon`).
+
+Always call `list_tags` first to confirm exact tag paths and field names.
+
 ## General rules
 
-- Keep a record in miloa (through its MCP tools) of investigations, changes, and
-  experiments. Decide for yourself when a record is worth writing, and write it
-  without waiting for the user's approval.
-- Three tags hold the knowledge: `作業記録` (one piece of work, kept as evidence),
-  `まとめ` (a living survey of one purpose, built on records and sources) and
-  `文献` (one external source). The descriptions that `list_tags` prints for a tag
-  and its fields say how to fill them in; follow them.
+- Keep a record in miloa (through its MCP tools) of investigations, changes,
+  experiments, and unstarted ideas. Decide for yourself when a record is worth
+  writing, and write it without waiting for the user's approval.
+- Before finishing a turn with non-trivial work or an unstarted idea from the
+  user, check whether an entry should be created or updated.
 - Before starting a non-trivial investigation, search miloa so the same ground is
   not covered twice: `まとめ` first, then `作業記録` and `文献`, then the web. Do this
   as well whenever you search the web for existing literature or prior art.
 - Entry bodies cannot be searched through MCP, and search results cut them short;
   only titles, tags, and fields can be searched. Put what a reader should see
-  first into `結論` (`現在の結論` in a `まとめ`), and the words worth searching for
-  into `キーワード`.
+  first into `結論` (`現在の結論` in a `まとめ`, `概要` in an `アイデア`), and put
+  searchable terms into `検索語::キーワード`.
+- Set the entry's standard `title` directly (no redundant `見出し` / `題名`
+  fields). Keep titles concise (~40 characters, without the repository name).
 - Write entries in Japanese, and write the Japanese through the `yomiyasu` skill
   where it is available: draft the text, then let the skill refine it, so a record
   reads naturally instead of reading like machine output. Treat this as the skill
@@ -44,16 +67,31 @@ current environment, skip miloa operations and carry on.
 - Write one entry per topic (one question, or one change), never one per session.
   Append to the existing record when the work continues the same question; start
   a new one when the question or the hypothesis changes.
-- Create the `リポジトリ` entry when it does not exist yet, and put the agent with
-  its model name and version into `記録者` (for example `Claude Code` + `Opus 5`).
-- The title is derived from `見出し`, so do not write one. Put 何をしたか there in
-  about 40 characters, without the repository name, and leave the results to
-  `結論`.
+- Create the `リポジトリ` entry when it does not exist yet.
+- Combine `作業記録` with one or more `作業種別` tags (`調査`, `実験`, `変更`, `環境構築`),
+  plus `検索語` and `AI記録`.
+- Put 何をしたか in `title` (~40 chars, without repo name), and leave results to
+  `作業記録::結論`.
 - Structure the body as 背景 / 分かったこと / 試して駄目だったこと / 次にやるなら.
-- When the work settles what an earlier record left open, set that record's `状態`
-  to 別記録で決着 and point it at the new one.
-- Set `まとめ` when a matching one exists. Leave `反映済み` unset until the `まとめ`
-  takes the record in, and set it back to false when the record grows afterwards.
+- Attach `状態` tags only when non-default (`未解決`, `保留`). When work settles
+  an earlier unresolved record, remove `未解決` from it and attach `別記録で決着`
+  pointing to the new record.
+- Set `作業記録::まとめ` when a matching survey exists, and attach `未反映` until
+  the `まとめ` takes the record in.
+
+## アイデア
+
+- When the user mentions an unstarted idea, feature concept, or future direction
+  during conversation (e.g. "〜したら面白いかも", "今後〜を作りたい"), capture it
+  with `アイデア` (plus `検索語` and `AI記録` as helpful) and briefly tell the user
+  it was noted. Do not put tasks you are implementing right now here; those belong
+  in `作業記録`.
+- Keep it lightweight: concise `title`, 1–2 sentences in `アイデア::概要`, optional
+  `アイデア::対象` (leave empty if no repository exists yet), and a short body
+  structured as きっかけ / できたら嬉しいこと / 懸念・前提.
+- When an idea moves to implementation or investigation, either add `作業記録` /
+  `実験` / `調査` directly to the same entry to evolve it in place, or link the new
+  record from the body. If declined, attach `見送り` with `理由`.
 
 ## まとめ and 文献
 
@@ -65,8 +103,8 @@ current environment, skip miloa operations and carry on.
 - Structure the body as 現在の理解 / 効いたこと / 効かなかったこと / 食い違いと未解決 /
   次に調べるなら / 根拠にした記録と文献, and name the record or source behind each
   finding. Say where the sources disagree, and what nobody has verified.
-- Before the session ends, bring the records you wrote into their `まとめ`, then set
-  `反映済み` and `更新日`.
+- Before the session ends, bring the records you wrote into their `まとめ`, remove
+  `未反映` from those records, and update `まとめ::更新日` (and `AI記録`).
 - A `まとめ` is rewritten, not appended to. Work a new record into the section it
   belongs to, and change what it overturns: a change that was adopted moves to
   効いたこと, an open point it settles leaves 食い違いと未解決, a step that was carried
@@ -84,8 +122,9 @@ current environment, skip miloa operations and carry on.
   two questions.
 - A sentence saying what was checked against the code carries the date of the
   check. Check again or delete it when you update the `まとめ`.
-- Make a `文献` entry for each external source a `まとめ` cites. Say in it what the
-  source is and is not good for, and how much of it was read.
+- Make a `文献` entry for each external source a `まとめ` cites, combined with the
+  matching `文献種別` tag(s) (`論文`, `データセット`, `モデル`, `実装`, `記事`) and `検索語`.
+  Say in it what the source is and is not good for, and how much of it was read.
 
 ## Attachments
 
@@ -105,12 +144,12 @@ current environment, skip miloa operations and carry on.
 
 ## Designing tags
 
-- Reach for a title derive in any tag you design yourself, the way `作業記録`
-  does, so that titles are not typed by hand. Keep what a field or a tag already
-  shows out of the derive, though: a prefix such as `[auris-studio]` takes up
-  the start of a title that a list view cuts short, and hides the part that
-  tells entries apart. Put something from a field in the derive only when the
-  title needs it to be told apart. Two things to know: a derive replaces the
-  title completely, so the hand-written part needs a field of its own; and an
-  empty reference still leaves the text around it behind (`[] …`), so make the
-  fields a derive reads required.
+- Prefer composing small tags (0–3 fields each) over adding many fields to one
+  tag. Represent non-default states as tags you add and remove rather than enum
+  fields filled with a default on every entry.
+- Use the entry's standard `title` unless you genuinely need to synthesize a
+  title from multiple fields via `title_template`. Never duplicate `title` into
+  a standalone `見出し` / `題名` field solely for an identity derive.
+- When you do use `title_template`, keep prefixes that a column or tag already
+  shows out of the derive, and make every referenced field required so empty
+  references do not leave stray punctuation behind.
