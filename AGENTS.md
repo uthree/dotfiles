@@ -17,6 +17,12 @@
   package manager and suggest updating it to the user. Exclude project-managed
   runtimes, tools, and dependencies whose versions vary by project, such as
   Python interpreters, virtual environments, and packages.
+- Whenever you create or edit a GUI, do not finish on build or test passage
+  alone: visually verify the rendered result via headless rendering or a live
+  screenshot before reporting completion. When computer-use tools (desktop or
+  browser UI automation) are available, also interact with the running app to
+  verify its behavior. Load the `gui-visual-check` skill for the procedure; if
+  the environment cannot render or capture the UI, state why explicitly.
 
 ## Git
 
