@@ -1,38 +1,47 @@
 ---
 name: gui-visual-check
 description: >-
-  Procedure for visually and interactively verifying GUI changes via headless
-  rendering, live screenshots, and computer-use automation before finishing a
-  task. Load whenever creating or editing any desktop or web GUI (GPUI, native
-  apps, HTML/CSS/JS, etc.).
+  Procedure for visually and interactively verifying GUI changes before
+  finishing a task, prioritizing non-intrusive background methods (headless
+  rendering, test harnesses, headless browsers, Xvfb) and asking the user before
+  taking over mouse/keyboard via desktop computer-use. Load whenever creating or
+  editing any desktop or web GUI (GPUI, native apps, HTML/CSS/JS, etc.).
 ---
 
 # GUI Visual & Interactive Verification
 
 Whenever you create or modify a GUI, compiling and passing unit tests is not
 enough. Verify how the UI actually looks and behaves before reporting
-completion.
+completion, **without disrupting the user's ongoing work whenever possible**.
 
-## 1. Choose the verification method
+## 1. Choose the verification method (non-intrusive first)
 
-Pick the highest-fidelity method available in the current environment:
+Pick the highest-fidelity **background / non-intrusive** method available before
+considering tools that take over the user's mouse or keyboard:
 
-1. **Live app + Computer Use (preferred when available)**
-   - Launch the built app (or open the web page) and take a screenshot to
-     inspect the rendered pixels directly (e.g., via `windows-mcp`
-     `Screenshot` / `Snapshot`, or browser automation tools when working on web
-     UI).
-   - Actively exercise the changed UI: click buttons, open dialogs/menus, type
-     into inputs, toggle modes/themes, resize the window (including minimum
-     width/height), and verify that state updates and layout remain intact.
-   - Inspect every captured screenshot yourself (read the image file if saved
-     to disk) rather than assuming the UI looks right.
-2. **Live app + Screenshot (when display is available without computer-use)**
-   - Launch the app, capture the window to a temporary PNG, and inspect the
-     image directly with your file-reading tool.
-3. **Headless rendering (when no interactive display or project provides it)**
-   - Use the project's headless render / screenshot test / snapshot command to
-     render the affected screens or components to images and inspect them.
+1. **Non-intrusive / background visual & interactive checks (preferred)**
+   - **Web UI**: Use a headless browser (e.g., Playwright in headless mode) to
+     drive clicks, typing, resizes, and capture screenshots completely in the
+     background.
+   - **GPUI / native apps with headless or harness support**: Use headless /
+     offscreen rendering, snapshot tests, or in-app test harnesses / control
+     hooks (e.g., GPUI `VisualTestAppContext` or live MCP commands + offscreen
+     screenshot) so neither window focus nor input devices are taken.
+   - **Linux / WSL2 GUI apps**: Run inside a virtual display (`Xvfb`) with
+     virtual input/capture tools so nothing pops up on the user's screen.
+   - Always inspect every captured PNG directly with your file-reading tool.
+2. **Live window screenshot only (minimal disruption)**
+   - When no background render path exists, launch the app briefly to capture
+     the window to a temporary PNG and inspect it, then close it promptly
+     without taking over mouse/keyboard input.
+3. **Desktop Computer Use (`windows-mcp`, etc. — ask user first)**
+   - Because desktop computer-use takes over the user's physical mouse cursor
+     and keyboard focus, **always ask the user for confirmation before starting
+     it** (unless the user explicitly asked for live computer-use testing in
+     this turn).
+   - Once approved, actively exercise the changed UI: click buttons, open
+     dialogs/menus, type into inputs, toggle themes/modes, resize the window
+     (including minimum width/height), and inspect every screenshot.
 4. **If none are possible**
    - Do not claim the UI was visually verified. Explicitly report why rendering
      or capture could not be run in this environment and what remains unverified.
@@ -46,9 +55,9 @@ Pick the highest-fidelity method available in the current environment:
   aligned labels/values, and proper spacing.
 - **Themes & states**: Check light and dark appearances if supported, plus
   empty, loading, disabled, hover/focus, and error states relevant to the edit.
-- **Interactive behavior** (with computer-use): Controls respond as expected,
-  keyboard navigation (Tab / Enter / Space / Esc) works, and dialogs/panels
-  open, scroll, and dismiss cleanly.
+- **Interactive behavior**: Controls respond as expected, keyboard navigation
+  (Tab / Enter / Space / Esc) works, and dialogs/panels open, scroll, and
+  dismiss cleanly.
 
 ## 3. Clean up
 
