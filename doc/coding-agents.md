@@ -84,3 +84,38 @@ command's meaning.
 
 Agents that call the shell as `sh -c` / `bash -c` / `zsh -c` were never affected:
 zsh reads only `.zshenv` there, and this repository ships none.
+
+## Agent shell (bash on Linux / macOS)
+
+Human interactive sessions stay on `zsh` (Linux / macOS) and PowerShell
+(Windows), while coding agents on Linux / macOS are handed a clean `bash` shell
+so POSIX/bash-style commands do not trip over zsh-specific behaviour (such as
+`nomatch` glob errors or 1-indexed arrays):
+
+- `.bashrc` and `.bash_profile` (linked by `install.sh`) provide a minimal,
+  silent bash environment: standard tool `PATH` entries (`~/.local/bin`,
+  `~/.cargo/bin`, Homebrew), `sccache` defaults, WSL CUDA `LD_LIBRARY_PATH`,
+  and an optional POSIX-compatible `~/.specific.sh` — with no aliases, prompts,
+  or stdout banners.
+- `.zshrc.d/agents.zsh` wraps agent CLIs (`claude`, `codex`, `gemini`,
+  `opencode`, `agy`) launched from zsh so they inherit `SHELL=<bash>` (and
+  `CLAUDE_CODE_SHELL=<bash>` for Claude Code) without changing the user's own
+  interactive shell.
+- When launching agents from a GUI host (such as T3 Code) where the OS login
+  shell (`zsh`) is inherited directly, configure Claude Code's shell override
+  in `~/.claude/settings.json`:
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_SHELL": "/bin/bash"
+  }
+}
+```
+
+(Use `/opt/homebrew/bin/bash` on Apple Silicon macOS if Homebrew bash is
+installed.)
+
+On Windows, agents keep using PowerShell (and Claude Code's built-in Git Bash)
+rather than `cmd.exe`, since PowerShell already skips interactive aliases and
+banners for agents while preserving UTF-8 and `PATH`.

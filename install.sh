@@ -2,6 +2,8 @@
 DOTPATH="${DOTPATH:-$HOME/.dotfiles}"
 
 entries="\
+	.bashrc \
+	.bash_profile \
 	.zshrc \
 	.zprofile \
 	.zshrc.d \
