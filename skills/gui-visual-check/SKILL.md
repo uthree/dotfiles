@@ -59,9 +59,25 @@ considering tools that take over the user's mouse or keyboard:
   (Tab / Enter / Space / Esc) works, and dialogs/panels open, scroll, and
   dismiss cleanly.
 
-## 3. Clean up
+## 3. Share screenshots in the chat log
+
+- Save verification screenshots **outside** the repository working tree in a
+  persistent location so they never dirty `git status` and remain viewable
+  later in chat history (for example, your session scratch/artifact directory
+  or `~/.cache/gui-visual-check/<YYYYMMDD-HHMMSS>-<label>.png`).
+- Attach or embed the key verification screenshots in your final reply so the
+  user can review them directly in the chat log:
+  - In clients that render local images via Markdown (such as T3 Code), embed
+    them with absolute paths: `![brief description](/abs/path/to/shot.png)`.
+  - In text-only terminals, include the absolute file path so the user can open
+    it quickly.
+- Include brief captions noting what each screenshot verifies (e.g., light/dark,
+  narrow window, dialog open).
+
+## 4. Clean up
 
 - Close any app window or background process you launched solely for
   verification before ending your turn (unless the user asked to leave it open).
-- Remove temporary screenshot files from the repository working tree so they
-  are never accidentally committed.
+- Keep the screenshots saved outside the repo that you attached to the chat log
+  so the links stay valid; remove only stray temporary files inside the
+  repository working tree.

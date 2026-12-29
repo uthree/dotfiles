@@ -18,7 +18,9 @@
   runtimes, tools, and dependencies whose versions vary by project, such as
   Python interpreters, virtual environments, and packages.
 - Whenever you create or edit a GUI, do not finish on build or test passage
-  alone: visually verify the rendered result before reporting completion. Prefer
+  alone: visually verify the rendered result before reporting completion, and
+  attach or embed the captured screenshots in your reply (keep them outside the
+  repo so they stay viewable in the chat log without dirtying git). Prefer
   non-intrusive background methods (headless rendering, in-app test harnesses,
   headless browsers, `Xvfb`). Before using desktop computer-use tools that take
   over the user's mouse or keyboard, ask the user for confirmation first unless
