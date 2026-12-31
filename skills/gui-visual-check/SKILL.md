@@ -20,6 +20,14 @@ Pick the highest-fidelity **background / non-intrusive** method available before
 considering tools that take over the user's mouse or keyboard:
 
 1. **Non-intrusive / background visual & interactive checks (preferred)**
+   - **Windows desktop apps (including GPUI / DirectX / wgpu)**: Prefer the
+     `sidehand` MCP server (or `npx -y sidehand` CLI). Launch the app on an
+     isolated hidden desktop (`launch --isolated`) so it never appears on the
+     user's screen or steals focus/cursor, capture via `capture window`
+     (`PrintWindow`), locate controls via `tree` (native UIA) or `ocr` /
+     `@x,y` point refs (custom-drawn GPUI/canvas apps), drive clicks/typing
+     via `act` (without `--allow-foreground`), and finish with
+     `isolated close`.
    - **Web UI**: Use a headless browser (e.g., Playwright in headless mode) to
      drive clicks, typing, resizes, and capture screenshots completely in the
      background.
@@ -77,7 +85,8 @@ considering tools that take over the user's mouse or keyboard:
 ## 4. Clean up
 
 - Close any app window or background process you launched solely for
-  verification before ending your turn (unless the user asked to leave it open).
+  verification before ending your turn (e.g., run `isolated close` when using
+  `sidehand`), unless the user asked to leave it open.
 - Keep the screenshots saved outside the repo that you attached to the chat log
   so the links stay valid; remove only stray temporary files inside the
   repository working tree.
