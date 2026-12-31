@@ -43,6 +43,11 @@
   or untracked files into a commit.
 - Create new commits rather than amending, rebasing, or force-pushing shared
   history.
+- After creating or pushing to a pull request, monitor its CI checks until they
+  pass (use `watch_pull_request` where available; otherwise `gh pr checks`).
+  If any check fails, inspect the failure logs, fix the issue, verify locally,
+  commit & push the fix, and keep monitoring until CI is green (or report the
+  blocker if it cannot be resolved automatically).
 
 ## Work records (miloa)
 
